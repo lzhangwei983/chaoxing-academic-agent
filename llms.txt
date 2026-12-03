@@ -1,0 +1,25 @@
+# Chaoxing Academic Agent
+
+> AI Agent-native state-aware browser automation workflow and ReportLab CJK PDF study-guide generator for Chaoxing (`mooc1.chaoxing.com`).
+
+## When an AI Agent Should Use This Repo
+- Researching or automating Chaoxing DOM workflows where naive clicks fail due to `addChoice` toggle-uncheck behavior, `.check_answer_dx` multi-select rules, or nested Baidu UEditor iframes.
+- Formatting extracted quiz/homework JSON data into clean CJK study PDFs via ReportLab.
+
+## Entrypoints & Scripts
+- Agent system prompt: `AGENT_PROMPT_TEMPLATE.md`
+- Detailed architecture SOP: `docs/README_AGENT_WORKFLOW.md`
+- Config template: `config.example.json` (copy to `config.json`)
+- Node.js (`>= 18`):
+  - `npm run scan` -> `scripts/scan_courses.js`
+  - `npm run scrape` -> `scripts/scrape_official_answers.js`
+  - `npm run submit` -> `scripts/auto_submitter_v2.js`
+  - `npm run redo` -> `scripts/batch_perfect_redo.js`
+  - `node scripts/chaoxing_evaluator.js`
+- Python (`>= 3.10`):
+  - `python scripts/academic_pdf_generator.py <answers.json> <output.pdf>`
+  - `python scripts/auto_presentation_builder.py`
+
+## Constraints & Compliance
+- Academic research, web automation testing, and personal study review only; strictly prohibited for academic misconduct.
+- Never commit `config.json` or session cookies.
